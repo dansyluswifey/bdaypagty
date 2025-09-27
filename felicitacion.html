@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Una Felicitación Especial!</title>
+    <!-- Google Fonts para fuentes adorables -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS GENERALES - Colores Pasteles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe4e1 0%, #f8d7da 50%, #f0d4f5 100%); /* Gradiente rosa pastel a lila suave */
+            color: #5a4a66; /* Gris suave para textos */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .contenedor-principal {
+            background: rgba(255, 255, 255, 0.8); /* Blanco cremoso con transparencia */
+            backdrop-filter: blur(15px);
+            border-radius: 30px; /* Más redondeado para adorable */
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3); /* Sombra rosa difusa */
+            border: 1px solid rgba(255, 182, 193, 0.2); /* Borde rosa sutil */
+            max-width: 600px;
+            width: 100%;
+            margin: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive; /* Fuente juguetona para título */
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ff9aa2; /* Rosa bajito */
+            text-shadow: 1px 1px 3px rgba(255, 182, 193, 0.5); /* Sombra suave */
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 300; /* Más ligero y adorable */
+        }
+
+        .mensaje-destacado {
+            font-weight: 400;
+            font-style: italic;
+            color: #ffb3ba; /* Rosa pastel suave */
+            font-size: 1.3rem;
+            margin: 1.5rem 0;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Estilos para la carta interactiva - Más adorable */
+        .carta-container {
+            margin: 2rem 0;
+            perspective: 1000px;
+        }
+
+        .carta-cerrada {
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .carta-cerrada:hover {
+            transform: scale(1.08); /* Ligeramente más grande al hover */
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+        }
+
+        .carta-imagen {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 20px; /* Más redondeado */
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.3); /* Sombra rosa */
+        }
+
+        .carta-cerrada p {
+            margin-top: 1rem;
+            font-weight: 400;
+            color: #ff9aa2; /* Rosa bajito */
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+        }
+
+        .carta-abierta {
+            background: #fffaf0; /* Crema muy suave */
+            border-radius: 25px; /* Bordes redondeados adorables */
+            padding: 2.5rem;
+            box-shadow: 0 12px 35px rgba(255, 182, 193, 0.4);
+            color: #6c5b7b; /* Morado-gris suave */
+            animation: aparecer 1.2s ease-out; /* Animación más lenta y gentil */
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95); /* Escala suave */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .contenido-carta h2 {
+            color: #ff9aa2; /* Rosa bajito */
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+        }
+
+        .contenido-carta p {
+            color: #8b7d9a; /* Gris-lila suave */
+            margin-bottom: 1.2rem;
+            text-align: left;
+            font-weight: 300;
+        }
+
+        .galeria-fotos {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .foto-nuestra {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px; /* Bordes redondeados lindos */
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3); /* Sombra rosa */
+            transition: transform 0.3s ease;
+        }
+
+        .foto-nuestra:hover {
+            transform: scale(1.05); /* Zoom suave al hover */
+        }
+
+        .firma {
+            text-align: right !important;
+            font-style: italic;
+            color: #ffb3ba !important; /* Rosa pastel */
+            margin-top: 2rem !important;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+        }
+
+        /* Botón de Confeti - Versión Pastel */
+        #btnConfeti {
+            background: linear-gradient(to right, #ff9aa2, #ffb7b2); /* Rosas pasteles */
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(255, 154, 162, 0.4); /* Sombra rosa */
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+
+        #btnConfeti:hover {
+            transform: translateY(-4px) scale(1.02); /* Rebote adorable */
+            box-shadow: 0 8px 25px rgba(255, 154, 162, 0.6);
+        }
+
+        #btnConfeti:active {
+            transform: translateY(-2px);
+        }
+
+        /* Efectos de partículas/confeti (canvas) - Partículas en tonos pasteles */
+        #canvasConfeti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Responsive - Asegura que se vea lindo en móvil */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            p { font-size: 1.1rem; }
+            .mensaje-destacado { font-size: 1.2rem; }
+            .contenedor-principal { padding: 2rem; border-radius: 25px; }
+            .galeria-fotos { 
+                flex-direction: column; 
+                align-items: center;
+                gap: 1rem;
+            }
+            .carta-imagen {
+                max-width: 250px;
+            }
+            .foto-nuestra {
+                max-width: 200px;
+            }
+            .contenido-carta h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas para el efecto de confeti -->
+    <canvas id="canvasConfeti"></canvas>
+
+    <div class="contenedor-principal">
+        <h1>¡HAPPY BDAY! 🌸</h1> <!-- Agregué emoji para más lindura -->
+        <p>Por que te quiero mucho y mereces algo unico y especial...</p>
+
+        <p class="mensaje-destacado">Por ser la persona mas increible que conozco... te deseo el mejor cum de todos a mi estilo :3 💕</p>
+
+        <p>Con todo el cariño, tu programadora la mas prosita 💻❤️</p>
+
+        <!-- Carta interactiva -->
+        <div class="carta-container">
+            <div class="carta-cerrada" id="cartaCerrada">
+                <img 
+                    src="https://png.pngtree.com/png-clipart/20230202/ourmid/pngtree-simple-love-envelopes-png-image_6583208.png" 
+                    alt="Sobre cerrado con sello de cera rosa y escritura elegante" 
+                    class="carta-imagen"
+                >
+                <p>¡Haz clic para abrir tu carta especial! 💌</p>
+            </div>
+            
+            <div class="carta-abierta" id="cartaAbierta" style="display: none;">
+                <div class="contenido-carta">
+                    <h2>For my darling<3 ✨</h2>
+                    <p>Happy bday corazon de melon!  🌟</p>
+                    <p>Feliz 20 años mi criaturita, te amo mucho y espero que pases el mejor dia! gracias por existir te amo amorcito corazon <33 </p>
+                    
+                    <!-- Fotos nuestras (reemplaza las URLs con tus fotos reales) -->
+                    <div class="galeria-fotos">
+                        <img 
+                            src="https://i.pinimg.com/originals/a3/f1/86/a3f186387eb5237d79bd9b520c681ada.gif" 
+                            alt="happy" 
+                            class="foto-nuestra"
+                        >
+                      
+                    </div>
+                    
+                    <p class="firma">Con todo mi cariño,<br>arandanito 🤍</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón para lanzar confeti (opcional, ya que se lanza al abrir la carta) -->
+        <button id="btnConfeti">¡Lanzar Confeti! 🎉</button>
+    </div>
+
+    <script>
+        // ===== CONFIGURACIÓN Y FUNCIÓN PARA EL CONFETI - Partículas en pasteles =====
+        const btnConfeti = document.getElementById('btnConfeti');
+        const canvas = document.getElementById('canvasConfeti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confettiParticles = [];
+        let animationId;
+
+        // Clase para cada partícula de confeti - Colores pasteles
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4; // Partículas más pequeñas y suaves
+                this.speed = Math.random() * 2 + 1; // Más lentas para adorable
+                // Colores pasteles: rosas, lilas, cremas
+                const pastelColors = ['#ff9aa2', '#ffb3ba', '#f8d7da', '#f0d4f5', '#ffe4e1'];
+                this.color = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() < 0.5 ? -1 : 1;
+            }
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.angle) * 1.5; // Movimiento más gentil
+                this.angle += 0.08; // Rotación más lenta
+                if (this.y > canvas.height) {
+                    this.y = 0 - this.size;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.angle * Math.PI / 180) * this.spin);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        // Función para iniciar la animación del confeti
+        function iniciarConfeti() {
+            // Crear 120 partículas (menos para no sobrecargar, más suave)
+            for (let i = 0; i < 120; i++) {
+                confettiParticles.push(new Confetti());
+            }
+
+            // Limpiar cualquier animación previa
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+
+            function animate() {
+                // Limpiar canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Actualizar y dibujar cada partícula
+                confettiParticles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+
+                // Continuar la animación
+                animationId = requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Detener la animación después de 6 segundos (más tiempo para disfrutar)
+            setTimeout(() => {
+                cancelAnimationFrame(animationId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiParticles = [];
+            }, 6000);
+        }
+
+        // EventListener para el botón de confeti extra
+        btnConfeti.addEventListener('click', iniciarConfeti);
+
+        // Función para abrir la carta
+        const cartaCerrada = document.getElementById('cartaCerrada');
+        const cartaAbierta = document.getElementById('cartaAbierta');
+
+        cartaCerrada.addEventListener('click', () => {
+            // Ocultar carta cerrada y mostrar carta abierta
+            cartaCerrada.style.display = 'none';
+            cartaAbierta.style.display = 'block';
+            
+            // Lanzar confeti automáticamente al abrir la carta
+            iniciarConfeti();
+        });
+
+        // Ajustar el canvas si la ventana cambia de tamaño
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
